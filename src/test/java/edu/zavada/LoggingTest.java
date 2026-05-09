@@ -57,192 +57,314 @@ public class LoggingTest {
     // --- getAll tests ---
     @Test
     void testLoggingOutputBeforeMethodGetAll(CapturedOutput output) {
+        // given
+        // nothing to setup
+        // when
         itemService.getAll();
+        // then
         assertTrue(output.getOut().contains("Entering method: ItemService.getAll"));
     }
 
     @Test
     void testLoggingOutputAfterMethodGetAll(CapturedOutput output) {
+        // given
+        // nothing to setup
+        // when
         itemService.getAll();
+        // then
         assertTrue(output.getOut().contains("ItemService.getAll completed successfully, found 1 items"));
     }
 
     // --- getItemsPage tests ---
     @Test
     void testLoggingOutputBeforeMethodGetItemsPage(CapturedOutput output) {
-        itemService.getItemsPage(new ItemPageRequest(0, 5));
+        // given
+        ItemPageRequest request = new ItemPageRequest(0, 5);
+        // when
+        itemService.getItemsPage(request);
+        // then
         assertTrue(output.getOut().contains("Entering method: ItemService.getItemsPage with request: page=0, size=5"));
     }
 
     @Test
     void testLoggingOutputBeforeMethodGetItemsPageNull(CapturedOutput output) {
-        itemService.getItemsPage(null);
+        // given
+        ItemPageRequest request = null;
+        // when
+        itemService.getItemsPage(request);
+        // then
         assertTrue(output.getOut().contains("Entering method: ItemService.getItemsPage with request: null"));
     }
 
     @Test
     void testLoggingOutputAfterMethodGetItemsPageNullError(CapturedOutput output) {
-        itemService.getItemsPage(null);
+        // given
+        ItemPageRequest request = null;
+        // when
+        itemService.getItemsPage(request);
+        // then
         assertTrue(output.getOut().contains("ItemService.getItemsPage completed with error: Request cannot be null"));
     }
 
     @Test
     void testLoggingOutputAfterMethodGetItemsPageInvalid(CapturedOutput output) {
-        itemService.getItemsPage(new ItemPageRequest(-1, 5));
+        // given
+        ItemPageRequest request = new ItemPageRequest(-1, 5);
+        // when
+        itemService.getItemsPage(request);
+        // then
         assertTrue(output.getOut().contains("ItemService.getItemsPage completed with error: Invalid page -1 or size 5"));
     }
 
     @Test
     void testLoggingOutputAfterMethodGetItemsPageEmpty(CapturedOutput output) {
+        // given
         itemRepository.deleteAll();
-        itemService.getItemsPage(new ItemPageRequest(0, 5));
+        ItemPageRequest request = new ItemPageRequest(0, 5);
+        // when
+        itemService.getItemsPage(request);
+        // then
         assertTrue(output.getOut().contains("ItemService.getItemsPage completed successfully: The list is empty"));
     }
 
     @Test
     void testLoggingOutputAfterMethodGetItemsPageSuccess(CapturedOutput output) {
-        itemService.getItemsPage(new ItemPageRequest(0, 5));
+        // given
+        ItemPageRequest request = new ItemPageRequest(0, 5);
+        // when
+        itemService.getItemsPage(request);
+        // then
         assertTrue(output.getOut().contains("ItemService.getItemsPage completed successfully for page 0"));
     }
 
     // --- getById tests ---
     @Test
     void testLoggingOutputBeforeMethodGetById(CapturedOutput output) {
-        itemService.getById(testItem.getId());
+        // given
+        String id = testItem.getId();
+        // when
+        itemService.getById(id);
+        // then
         assertTrue(output.getOut().contains("Entering method: ItemService.getById with id: " + testItem.getId()));
     }
 
     @Test
     void testLoggingOutputAfterMethodGetByIdNull(CapturedOutput output) {
-        itemService.getById(null);
+        // given
+        String id = null;
+        // when
+        itemService.getById(id);
+        // then
         assertTrue(output.getOut().contains("ItemService.getById completed with error: id is null"));
     }
 
     @Test
     void testLoggingOutputAfterMethodGetByIdSuccess(CapturedOutput output) {
-        itemService.getById(testItem.getId());
+        // given
+        String id = testItem.getId();
+        // when
+        itemService.getById(id);
+        // then
         assertTrue(output.getOut().contains("ItemService.getById completed successfully for id: " + testItem.getId() + ", found name: TestName"));
     }
 
     @Test
     void testLoggingOutputAfterMethodGetByIdNotFound(CapturedOutput output) {
-        itemService.getById("non-existent-id");
+        // given
+        String id = "non-existent-id";
+        // when
+        itemService.getById(id);
+        // then
         assertTrue(output.getOut().contains("ItemService.getById completed successfully but not found for id: non-existent-id"));
     }
 
     // --- getByIdAsApiResponse tests ---
     @Test
     void testLoggingOutputBeforeMethodGetByIdAsApiResponse(CapturedOutput output) {
-        itemService.getByIdAsApiResponse(testItem.getId());
+        // given
+        String id = testItem.getId();
+        // when
+        itemService.getByIdAsApiResponse(id);
+        // then
         assertTrue(output.getOut().contains("Entering method: ItemService.getByIdAsApiResponse with id: " + testItem.getId()));
     }
 
     @Test
     void testLoggingOutputAfterMethodGetByIdAsApiResponseSuccess(CapturedOutput output) {
-        itemService.getByIdAsApiResponse(testItem.getId());
+        // given
+        String id = testItem.getId();
+        // when
+        itemService.getByIdAsApiResponse(id);
+        // then
         assertTrue(output.getOut().contains("ItemService.getByIdAsApiResponse completed successfully for id: " + testItem.getId()));
     }
 
     @Test
     void testLoggingOutputAfterMethodGetByIdAsApiResponseNotFound(CapturedOutput output) {
-        itemService.getByIdAsApiResponse("non-existent-id");
+        // given
+        String id = "non-existent-id";
+        // when
+        itemService.getByIdAsApiResponse(id);
+        // then
         assertTrue(output.getOut().contains("ItemService.getByIdAsApiResponse completed with error: Not found for id: non-existent-id"));
     }
 
     // --- createItemAsApiResponse tests ---
     @Test
     void testLoggingOutputBeforeMethodCreateItemAsApiResponse(CapturedOutput output) {
+        // given
         Item newItem = new Item(null, "NewName", "NewDesc");
+        // when
         itemService.createItemAsApiResponse(newItem);
+        // then
         assertTrue(output.getOut().contains("Entering method: ItemService.createItemAsApiResponse with source name: NewName"));
     }
 
     @Test
     void testLoggingOutputAfterMethodCreateItemAsApiResponseErrorNull(CapturedOutput output) {
-        itemService.createItemAsApiResponse(null);
+        // given
+        Item newItem = null;
+        // when
+        itemService.createItemAsApiResponse(newItem);
+        // then
         assertTrue(output.getOut().contains("ItemService.createItemAsApiResponse completed with error: Bad request"));
     }
 
     @Test
     void testLoggingOutputAfterMethodCreateItemAsApiResponseErrorEmptyName(CapturedOutput output) {
-        itemService.createItemAsApiResponse(new Item(null, "", "Desc"));
+        // given
+        Item newItem = new Item(null, "", "Desc");
+        // when
+        itemService.createItemAsApiResponse(newItem);
+        // then
         assertTrue(output.getOut().contains("ItemService.createItemAsApiResponse completed with error: Bad request"));
     }
 
     @Test
     void testLoggingOutputAfterMethodCreateItemAsApiResponseSuccess(CapturedOutput output) {
+        // given
         Item newItem = new Item(null, "NewName", "NewDesc");
+        // when
         itemService.createItemAsApiResponse(newItem);
+        // then
         assertTrue(output.getOut().contains("ItemService.createItemAsApiResponse completed successfully, saved id:"));
     }
 
     // --- getAllAsApiResponse tests ---
     @Test
     void testLoggingOutputBeforeMethodGetAllAsApiResponse(CapturedOutput output) {
+        // given
+        // nothing to setup
+        // when
         itemService.getAllAsApiResponse();
+        // then
         assertTrue(output.getOut().contains("Entering method: ItemService.getAllAsApiResponse"));
     }
 
     @Test
     void testLoggingOutputAfterMethodGetAllAsApiResponseSuccess(CapturedOutput output) {
+        // given
+        // nothing to setup
+        // when
         itemService.getAllAsApiResponse();
+        // then
         assertTrue(output.getOut().contains("ItemService.getAllAsApiResponse completed successfully with 1 items"));
     }
 
     // --- deleteItemAsApiResponse tests ---
     @Test
     void testLoggingOutputBeforeMethodDeleteItemAsApiResponse(CapturedOutput output) {
-        itemService.deleteItemAsApiResponse(testItem.getId());
+        // given
+        String id = testItem.getId();
+        // when
+        itemService.deleteItemAsApiResponse(id);
+        // then
         assertTrue(output.getOut().contains("Entering method: ItemService.deleteItemAsApiResponse with id: " + testItem.getId()));
     }
 
     @Test
     void testLoggingOutputAfterMethodDeleteItemAsApiResponseSuccess(CapturedOutput output) {
-        itemService.deleteItemAsApiResponse(testItem.getId());
+        // given
+        String id = testItem.getId();
+        // when
+        itemService.deleteItemAsApiResponse(id);
+        // then
         assertTrue(output.getOut().contains("ItemService.deleteItemAsApiResponse completed successfully for id: " + testItem.getId()));
     }
 
     @Test
     void testLoggingOutputAfterMethodDeleteItemAsApiResponseNotFound(CapturedOutput output) {
-        itemService.deleteItemAsApiResponse("non-existent-id");
+        // given
+        String id = "non-existent-id";
+        // when
+        itemService.deleteItemAsApiResponse(id);
+        // then
         assertTrue(output.getOut().contains("ItemService.deleteItemAsApiResponse completed with error: Not found to delete for id: non-existent-id"));
     }
 
     // --- updateItemAsApiResponse tests ---
     @Test
     void testLoggingOutputBeforeMethodUpdateItemAsApiResponse(CapturedOutput output) {
-        itemService.updateItemAsApiResponse(testItem.getId(), new Item(null, "UpdatedName", ""));
+        // given
+        String id = testItem.getId();
+        Item updateData = new Item(null, "UpdatedName", "");
+        // when
+        itemService.updateItemAsApiResponse(id, updateData);
+        // then
         assertTrue(output.getOut().contains("Entering method: ItemService.updateItemAsApiResponse with id: " + testItem.getId()));
     }
 
     @Test
     void testLoggingOutputAfterMethodUpdateItemAsApiResponseErrorNull(CapturedOutput output) {
-        itemService.updateItemAsApiResponse(testItem.getId(), null);
+        // given
+        String id = testItem.getId();
+        Item updateData = null;
+        // when
+        itemService.updateItemAsApiResponse(id, updateData);
+        // then
         assertTrue(output.getOut().contains("ItemService.updateItemAsApiResponse completed with error: Bad request"));
     }
 
     @Test
     void testLoggingOutputAfterMethodUpdateItemAsApiResponseNotFound(CapturedOutput output) {
-        itemService.updateItemAsApiResponse("non-existent-id", new Item(null, "UpdatedName", ""));
+        // given
+        String id = "non-existent-id";
+        Item updateData = new Item(null, "UpdatedName", "");
+        // when
+        itemService.updateItemAsApiResponse(id, updateData);
+        // then
         assertTrue(output.getOut().contains("ItemService.updateItemAsApiResponse completed with error: Item not found for update for id: non-existent-id"));
     }
 
     @Test
     void testLoggingOutputAfterMethodUpdateItemAsApiResponseSuccess(CapturedOutput output) {
-        itemService.updateItemAsApiResponse(testItem.getId(), new Item(null, "UpdatedName", ""));
+        // given
+        String id = testItem.getId();
+        Item updateData = new Item(null, "UpdatedName", "");
+        // when
+        itemService.updateItemAsApiResponse(id, updateData);
+        // then
         assertTrue(output.getOut().contains("ItemService.updateItemAsApiResponse completed successfully for id: " + testItem.getId()));
     }
 
     // --- deleteAllItemsAsApiResponse tests ---
     @Test
     void testLoggingOutputBeforeMethodDeleteAllItemsAsApiResponse(CapturedOutput output) {
+        // given
+        // nothing to setup
+        // when
         itemService.deleteAllItemsAsApiResponse();
+        // then
         assertTrue(output.getOut().contains("Entering method: ItemService.deleteAllItemsAsApiResponse"));
     }
 
     @Test
     void testLoggingOutputAfterMethodDeleteAllItemsAsApiResponseSuccess(CapturedOutput output) {
+        // given
+        // nothing to setup
+        // when
         itemService.deleteAllItemsAsApiResponse();
+        // then
         assertTrue(output.getOut().contains("ItemService.deleteAllItemsAsApiResponse completed successfully"));
     }
 }
