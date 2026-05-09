@@ -56,7 +56,7 @@ public class LoggingTest {
 
     // --- getAll tests ---
     @Test
-    void whenMethodGetAllIsCalledThenLogEnteringMethod(CapturedOutput output) {
+    void testLoggingOutputBeforeMethodGetAll(CapturedOutput output) {
         // given
         // nothing to setup
         // when
@@ -66,7 +66,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenMethodGetAllIsCalledThenLogCompletedSuccessfully(CapturedOutput output) {
+    void testLoggingOutputAfterMethodGetAll(CapturedOutput output) {
         // given
         // nothing to setup
         // when
@@ -77,7 +77,7 @@ public class LoggingTest {
 
     // --- getItemsPage tests ---
     @Test
-    void whenGetItemsPageIsCalledWithValidRequestThenLogEnteringMethod(CapturedOutput output) {
+    void testLoggingOutputBeforeMethodGetItemsPage(CapturedOutput output) {
         // given
         ItemPageRequest request = new ItemPageRequest(0, 5);
         // when
@@ -87,7 +87,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenGetItemsPageIsCalledWithNullRequestThenLogEnteringMethodWithNull(CapturedOutput output) {
+    void testLoggingOutputBeforeMethodGetItemsPageNull(CapturedOutput output) {
         // given
         ItemPageRequest request = null;
         // when
@@ -97,7 +97,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenGetItemsPageIsCalledWithNullRequestThenLogErrorMessage(CapturedOutput output) {
+    void testLoggingOutputAfterMethodGetItemsPageNullError(CapturedOutput output) {
         // given
         ItemPageRequest request = null;
         // when
@@ -107,7 +107,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenGetItemsPageIsCalledWithInvalidPageThenLogErrorMessage(CapturedOutput output) {
+    void testLoggingOutputAfterMethodGetItemsPageInvalid(CapturedOutput output) {
         // given
         ItemPageRequest request = new ItemPageRequest(-1, 5);
         // when
@@ -117,7 +117,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenGetItemsPageIsCalledAndListIsEmptyThenLogCompletedSuccessfullyEmptyList(CapturedOutput output) {
+    void testLoggingOutputAfterMethodGetItemsPageEmpty(CapturedOutput output) {
         // given
         itemRepository.deleteAll();
         ItemPageRequest request = new ItemPageRequest(0, 5);
@@ -128,7 +128,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenGetItemsPageIsCalledWithValidRequestThenLogCompletedSuccessfullyForPage(CapturedOutput output) {
+    void testLoggingOutputAfterMethodGetItemsPageSuccess(CapturedOutput output) {
         // given
         ItemPageRequest request = new ItemPageRequest(0, 5);
         // when
@@ -139,7 +139,7 @@ public class LoggingTest {
 
     // --- getById tests ---
     @Test
-    void whenGetByIdIsCalledWithValidIdThenLogEnteringMethod(CapturedOutput output) {
+    void testLoggingOutputBeforeMethodGetById(CapturedOutput output) {
         // given
         String id = testItem.getId();
         // when
@@ -149,7 +149,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenGetByIdIsCalledWithNullIdThenLogErrorMessage(CapturedOutput output) {
+    void testLoggingOutputAfterMethodGetByIdNull(CapturedOutput output) {
         // given
         String id = null;
         // when
@@ -159,7 +159,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenGetByIdIsCalledWithValidIdThenLogCompletedSuccessfullyFoundName(CapturedOutput output) {
+    void testLoggingOutputAfterMethodGetByIdSuccess(CapturedOutput output) {
         // given
         String id = testItem.getId();
         // when
@@ -169,7 +169,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenGetByIdIsCalledWithNonExistentIdThenLogCompletedSuccessfullyButNotFound(CapturedOutput output) {
+    void testLoggingOutputAfterMethodGetByIdNotFound(CapturedOutput output) {
         // given
         String id = "non-existent-id";
         // when
@@ -180,7 +180,7 @@ public class LoggingTest {
 
     // --- getByIdAsApiResponse tests ---
     @Test
-    void whenGetByIdAsApiResponseIsCalledWithValidIdThenLogEnteringMethod(CapturedOutput output) {
+    void testLoggingOutputBeforeMethodGetByIdAsApiResponse(CapturedOutput output) {
         // given
         String id = testItem.getId();
         // when
@@ -190,7 +190,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenGetByIdAsApiResponseIsCalledWithValidIdThenLogCompletedSuccessfully(CapturedOutput output) {
+    void testLoggingOutputAfterMethodGetByIdAsApiResponseSuccess(CapturedOutput output) {
         // given
         String id = testItem.getId();
         // when
@@ -200,7 +200,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenGetByIdAsApiResponseIsCalledWithNonExistentIdThenLogErrorMessageNotFound(CapturedOutput output) {
+    void testLoggingOutputAfterMethodGetByIdAsApiResponseNotFound(CapturedOutput output) {
         // given
         String id = "non-existent-id";
         // when
@@ -211,7 +211,7 @@ public class LoggingTest {
 
     // --- createItemAsApiResponse tests ---
     @Test
-    void whenCreateItemAsApiResponseIsCalledWithValidItemThenLogEnteringMethod(CapturedOutput output) {
+    void testLoggingOutputBeforeMethodCreateItemAsApiResponse(CapturedOutput output) {
         // given
         Item newItem = new Item(null, "NewName", "NewDesc");
         // when
@@ -221,7 +221,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenCreateItemAsApiResponseIsCalledWithNullItemThenLogErrorMessageBadRequest(CapturedOutput output) {
+    void testLoggingOutputAfterMethodCreateItemAsApiResponseErrorNull(CapturedOutput output) {
         // given
         Item newItem = null;
         // when
@@ -231,7 +231,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenCreateItemAsApiResponseIsCalledWithEmptyNameThenLogErrorMessageBadRequest(CapturedOutput output) {
+    void testLoggingOutputAfterMethodCreateItemAsApiResponseErrorEmptyName(CapturedOutput output) {
         // given
         Item newItem = new Item(null, "", "Desc");
         // when
@@ -241,7 +241,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenCreateItemAsApiResponseIsCalledWithValidItemThenLogCompletedSuccessfullySavedId(CapturedOutput output) {
+    void testLoggingOutputAfterMethodCreateItemAsApiResponseSuccess(CapturedOutput output) {
         // given
         Item newItem = new Item(null, "NewName", "NewDesc");
         // when
@@ -252,7 +252,7 @@ public class LoggingTest {
 
     // --- getAllAsApiResponse tests ---
     @Test
-    void whenGetAllAsApiResponseIsCalledThenLogEnteringMethod(CapturedOutput output) {
+    void testLoggingOutputBeforeMethodGetAllAsApiResponse(CapturedOutput output) {
         // given
         // nothing to setup
         // when
@@ -262,7 +262,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenGetAllAsApiResponseIsCalledThenLogCompletedSuccessfully(CapturedOutput output) {
+    void testLoggingOutputAfterMethodGetAllAsApiResponseSuccess(CapturedOutput output) {
         // given
         // nothing to setup
         // when
@@ -273,7 +273,7 @@ public class LoggingTest {
 
     // --- deleteItemAsApiResponse tests ---
     @Test
-    void whenDeleteItemAsApiResponseIsCalledWithValidIdThenLogEnteringMethod(CapturedOutput output) {
+    void testLoggingOutputBeforeMethodDeleteItemAsApiResponse(CapturedOutput output) {
         // given
         String id = testItem.getId();
         // when
@@ -283,7 +283,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenDeleteItemAsApiResponseIsCalledWithValidIdThenLogCompletedSuccessfully(CapturedOutput output) {
+    void testLoggingOutputAfterMethodDeleteItemAsApiResponseSuccess(CapturedOutput output) {
         // given
         String id = testItem.getId();
         // when
@@ -293,7 +293,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenDeleteItemAsApiResponseIsCalledWithNonExistentIdThenLogErrorMessageNotFound(CapturedOutput output) {
+    void testLoggingOutputAfterMethodDeleteItemAsApiResponseNotFound(CapturedOutput output) {
         // given
         String id = "non-existent-id";
         // when
@@ -304,7 +304,7 @@ public class LoggingTest {
 
     // --- updateItemAsApiResponse tests ---
     @Test
-    void whenUpdateItemAsApiResponseIsCalledWithValidIdThenLogEnteringMethod(CapturedOutput output) {
+    void testLoggingOutputBeforeMethodUpdateItemAsApiResponse(CapturedOutput output) {
         // given
         String id = testItem.getId();
         Item updateData = new Item(null, "UpdatedName", "");
@@ -315,7 +315,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenUpdateItemAsApiResponseIsCalledWithNullDataThenLogErrorMessageBadRequest(CapturedOutput output) {
+    void testLoggingOutputAfterMethodUpdateItemAsApiResponseErrorNull(CapturedOutput output) {
         // given
         String id = testItem.getId();
         Item updateData = null;
@@ -326,7 +326,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenUpdateItemAsApiResponseIsCalledWithNonExistentIdThenLogErrorMessageNotFound(CapturedOutput output) {
+    void testLoggingOutputAfterMethodUpdateItemAsApiResponseNotFound(CapturedOutput output) {
         // given
         String id = "non-existent-id";
         Item updateData = new Item(null, "UpdatedName", "");
@@ -337,7 +337,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenUpdateItemAsApiResponseIsCalledWithValidIdThenLogCompletedSuccessfully(CapturedOutput output) {
+    void testLoggingOutputAfterMethodUpdateItemAsApiResponseSuccess(CapturedOutput output) {
         // given
         String id = testItem.getId();
         Item updateData = new Item(null, "UpdatedName", "");
@@ -349,7 +349,7 @@ public class LoggingTest {
 
     // --- deleteAllItemsAsApiResponse tests ---
     @Test
-    void whenDeleteAllItemsAsApiResponseIsCalledThenLogEnteringMethod(CapturedOutput output) {
+    void testLoggingOutputBeforeMethodDeleteAllItemsAsApiResponse(CapturedOutput output) {
         // given
         // nothing to setup
         // when
@@ -359,7 +359,7 @@ public class LoggingTest {
     }
 
     @Test
-    void whenDeleteAllItemsAsApiResponseIsCalledThenLogCompletedSuccessfully(CapturedOutput output) {
+    void testLoggingOutputAfterMethodDeleteAllItemsAsApiResponseSuccess(CapturedOutput output) {
         // given
         // nothing to setup
         // when
